@@ -172,7 +172,7 @@ const scenes=[
  ${R(4,'aage badho ji ab, kuch surprise wait kr rha hai tumhara! ❤️')}
  ${B(5.2,"Let's Go! ✨",'burst(this);go(1,500)')}
  <div style="width:65%;opacity:.45">${castle()}</div>`},
-/* 2 Castle */ el=>{el.innerHTML=`<h2 class="r" style="--d:1s">Welcome to your little magical world, Siya. ✨</h2>
+/* 2 Castle */ el=>{el.innerHTML=`<h2 class="r" style="--d:1s">Welcome to the little magical world, Siya. ✨</h2>
  <div class="castle">${castle()}<button class="gate" aria-label="Open the castle gate" onclick="openGate(this,2)"><span class="door a"></span><span class="door b"></span></button></div>
  ${R(2.5,'Tap the gate 🚪✨')}<span class="fly" style="top:30%;left:10%">🦋</span><span class="fly" style="bottom:16%;right:25%;animation-delay:-3s">🦋</span>`},
 /* 3 Hall */ el=>{const found=new Set();el.innerHTML=`<h2>Explore the castle</h2>
@@ -182,7 +182,7 @@ const scenes=[
  <button class="obj" data-k="1" aria-label="Storybook" style="left:38%;bottom:4%">📖</button>
  <button class="obj" data-k="2" aria-label="Golden key" style="right:9%;top:52%">🔑</button></div>
  <div class="card" id="msg">Tap the butterfly, the storybook and the golden key.</div><div id="sec"></div>`;
- const msgs=['Follow the magic, Siya! 🦋','Every magical story needs a special heroine. ❤️','Hmm... looks like you found something important! 🔑'];
+ const msgs=['Follow the magic, Siya! 🦋','yeah go on... ❤️','Hmm... looks like you found something important! 🔑'];
  el.querySelectorAll('.obj').forEach(o=>o.onclick=()=>{const k=+o.dataset.k;$('#msg').textContent=msgs[k];burst(o);
   o.classList.add(['away','flip','got'][k]);if(k==1)later(()=>o.textContent='📖✨',600);
   found.add(k);if(found.size===3&&!$('#sec').innerHTML){$('#sec').innerHTML=R(1,"Looks like there's another little secret waiting for you...")+B(1.8,'🚪 Unlock the Secret Door','burst(this,0,30);go(3,700)');
@@ -191,7 +191,7 @@ const scenes=[
  <button class="balc" aria-label="Open the balcony door" onclick="openGate(this,0)"><span class="curtain" style="left:0"></span><span class="curtain" style="right:0"></span><span style="position:absolute;top:50px;left:105px;font-size:3rem">🌙</span><span class="door a"></span><span class="door b"></span></button><p>Tap the balcony door</p>`},
 /* 5 Glitch */ el=>{el.innerHTML=`<h2>ATTENTION! ATTENTION! 🚨</h2>${R(1.5,"THERE'S A GLITCH!",'h2')}
  ${R(3,'HOTNESS ALERT! 🔥','h1')}${R(4,'Some hot girl just entered this website!')}
- ${R(5,'Server be like: Bhai, AC chalao! Itni beauty handle nahi ho rahi. 😂')}${R(6.2,'To correct this glitch, solve a few puzzles and restore the system!')}
+ ${R(5,'Server be like: Bhai, AC chalao! Itni beauty handle nahi ho rahi.')}${R(6.2,'To correct this glitch, solve a few puzzles and restore the system!')}
  ${B(7,'Fix the System','go(5)')}`},
 /* 6 Puzzles */ puzzle,
 /* 7 Birthday */ el=>{el.innerHTML=`<p style="font-size:2.5rem">☁️✨🦋</p>${R(.5,'Wait... something magical is happening!','h2')}
@@ -202,20 +202,20 @@ const scenes=[
 /* 8 Story */ el=>{el.innerHTML=`<svg viewBox="0 0 360 150" style="border-radius:20px;flex:none"><rect width="360" height="150" fill="#241a5c"/><circle cx="290" cy="38" r="22" fill="#fff1b8"/><path d="M0 105q90-20 180 0t180 0v45H0z" fill="#4766b0"/><path d="M40 128q30-8 60 0m140 6q30-8 60 0" stroke="#ffe27a" fill="none"/><g fill="#120c30"><circle cx="103" cy="66" r="9"/><path d="M92 102l11-28 11 28z"/><circle cx="127" cy="70" r="8"/><path d="M116 102l11-25 12 25z"/></g></svg>
  <div class="card" style="box-shadow:0 0 35px #ffcf6b,inset 0 0 40px #f2d9a6"><h2>📖 Ek purani si kahani</h2>
  ${R(.8,'Kehte hain, chaandni raaton mein nadiyaan purani mohabbaton ke naam gungunati hain.')}
- ${R(2.3,'Sohni ek ghade ke sahare Mahiwal tak tairti thi. Ranjha Heer ke liye bansuri bajata raha. Aur Majnu? Bhai sahab ne toh Laila ke pyaar mein pura registan naap liya. 😂')}
+ ${R(2.3,'Sohni ek ghade ke sahare Mahiwal tak tairti thi. Ranjha Heer ke liye bansuri bajata raha. Aur Majnu? Bhai sahab ne toh Laila ke pyaar mein pura registan naap liya. ')}
  <hr style="margin:14px;border-color:#e3c48d">
  ${R(4.5,'"Itni saari love stories mein kisi ne nadi paar ki, kisi ne duniya se ladayi ki..."')}
  ${R(6.5,'"Har kahani mein ek hero tha, jo apni heroine ka intezaar karta raha."')}
  ${R(8.5,'"Aur yahan ek tumhara bablu hai jo bas tumhare wapas aane ka wait kar raha hai."')}
  ${R(10.5,'<b>"jaanu, jaldi wapas aa jao. Tumhara majnu is waiting. ❤️"</b>')}</div>
- ${B(12,"There's something I wrote for you...",'go(8)')}`},
-/* 9 Letter */ el=>{el.innerHTML=`<h2>Something from Pulkit, just for you. ❤️</h2>
+ ${B(12,"okay choro tum yeh lo. open and read",'go(8)')}`},
+/* 9 Letter */ el=>{el.innerHTML=`<h2>Dear love ❤️</h2>
  <button class="env" aria-label="Open the envelope" onclick="openLetter(this)"><span class="paper"></span><span class="flap"></span><span class="seal">💗</span></button><p>Tap the envelope</p>`},
-/* Goodbye */ el=>{el.innerHTML=`<p style="font-size:3rem">🌙✨</p><h1>Okay Siya... Byeee! 💗</h1>${R(1.5,'Hope you liked your little magical world.')}
+/* Goodbye */ el=>{el.innerHTML=`<p style="font-size:3rem">🌙✨</p><h1>Okay jaanu... Byeee! 💗</h1>${R(1.5,'Hope you liked it, but.')}
  ${R(4.5,'WAIT! WAIT! WAIT! 😭','h1')}${R(5.8,'Ek last baat!','h2')}
- ${R(7,'Come back soon, beby. I\'m waiting for you. Aur zyada late mat karna, warna tumhara Beblu tumhare bina pagal ho jayega! 😂❤️')}
- ${R(9,'MISS YOU. BYEEEE! 💋','h2')}${R(10,'Made with lots and lots of love, by Pulkit. ❤️')}
- ${B(10.5,'Experience the Magic Again ✨','restart()')}`;later(confetti,9000)}
+ ${R(7,'Come back soon, beby. I\'m waiting for you. Aur zyada late mat karna, warna tumhara Beblu tumhare bina pagal ho jayega! 😭❤️')}
+ ${R(9,'MISS YOU. BYEEEE! 💋','h2')}${R(10,'lots and lots of love to you jaanu, by Pulkit. ❤️')}
+ ${B(10.5,'lets get bored again ✨','restart()')}`;later(confetti,9000)}
 ];
 
 function openGate(btn,next){
